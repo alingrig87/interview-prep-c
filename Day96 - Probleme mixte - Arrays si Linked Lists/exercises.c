@@ -1,0 +1,138 @@
+/*
+ * Day 96 - Probleme Mixte: Arrays și Linked Lists
+ * 
+ * INSTRUCȚIUNI:
+ * - Scrie codul pentru fiecare exercițiu în funcțiile corespunzătoare
+ * - Nu uita să incluzi bibliotecile necesare
+ * - Testează codul cu input-uri diferite
+ */
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct ListNode {
+    int val;
+    struct ListNode* next;
+};
+
+/* ============================================
+ * EXERCIȚIU 1: Convert Array to Linked List
+ * ============================================
+ * 
+ * Scrie o funcție care convertește un array într-o linked list.
+ * 
+ * HINT: Parcurge array-ul și creează noduri
+ * HINT: Conectează nodurile în ordine
+ * 
+ * Exemplu:
+ * Input: arr = [1, 2, 3, 4, 5]
+ * Output: Linked list: 1 -> 2 -> 3 -> 4 -> 5 -> NULL
+ */
+void exercitiu1() {
+    // TODO: Scrie funcția arrayToList
+    // TODO: Testează funcția
+}
+
+/* ============================================
+ * EXERCIȚIU 2: Convert Linked List to Array
+ * ============================================
+ * 
+ * Scrie o funcție care convertește o linked list într-un array.
+ * 
+ * HINT: Numără nodurile, alocă array, parcurge lista și umple array-ul
+ * 
+ * Exemplu:
+ * Input: Linked list: 1 -> 2 -> 3 -> NULL
+ * Output: arr = [1, 2, 3]
+ */
+void exercitiu2() {
+    // TODO: Scrie funcția listToArray
+    // TODO: Testează funcția
+}
+
+/* ============================================
+ * EXERCIȚIU 3: Merge Sorted Array și Linked List
+ * ============================================
+ * 
+ * Scrie o funcție care combină un array sortat și o linked list sortată
+ * într-un array sortat.
+ * 
+ * HINT: Folosește two pointers pentru ambele structuri
+ * HINT: Compară elementele și adaugă pe cel mai mic
+ * 
+ * Exemplu:
+ * Input: arr = [1, 3, 5], list = 2 -> 4 -> NULL
+ * Output: [1, 2, 3, 4, 5]
+ */
+void exercitiu3() {
+    // TODO: Scrie funcția mergeArrayAndList
+    // TODO: Testează funcția
+}
+
+/* ============================================
+ * EXERCIȚIU 4: Intersection Array și Linked List
+ * ============================================
+ * 
+ * Scrie o funcție care găsește elementele comune dintre un array
+ * și o linked list.
+ * 
+ * HINT: Folosește hash set pentru array
+ * HINT: Parcurge lista și verifică în set
+ * 
+ * Exemplu:
+ * Input: arr = [1, 2, 3], list = 2 -> 3 -> 4 -> NULL
+ * Output: [2, 3]
+ */
+void exercitiu4() {
+    // TODO: Scrie funcția intersection
+    // TODO: Testează funcția
+}
+
+/* ============================================
+ * EXERCIȚIU 5: Reorder List (Array Style)
+ * ============================================
+ * 
+ * Scrie o funcție care reordonează o linked list: L0 -> L1 -> ... -> Ln-1 -> Ln
+ * devine L0 -> Ln -> L1 -> Ln-1 -> ...
+ * 
+ * HINT: Găsește mijlocul, inversează a doua jumătate, intercalează
+ * 
+ * Exemplu:
+ * Input: 1 -> 2 -> 3 -> 4 -> NULL
+ * Output: 1 -> 4 -> 2 -> 3 -> NULL
+ */
+void exercitiu5() {
+    // TODO: Scrie funcția reorderList
+    // TODO: Testează funcția
+}
+
+/* ============================================
+ * MAIN - Testează toate exercițiile
+ * ============================================
+ */
+int main() {
+    printf("=== Day 96 - Probleme Mixte: Arrays și Linked Lists ===\n\n");
+    
+    printf("Exercițiu 1: Convert Array to Linked List\n");
+    exercitiu1();
+    printf("\n");
+    
+    printf("Exercițiu 2: Convert Linked List to Array\n");
+    exercitiu2();
+    printf("\n");
+    
+    printf("Exercițiu 3: Merge Sorted Array și Linked List\n");
+    exercitiu3();
+    printf("\n");
+    
+    printf("Exercițiu 4: Intersection Array și Linked List\n");
+    exercitiu4();
+    printf("\n");
+    
+    printf("Exercițiu 5: Reorder List (Array Style)\n");
+    exercitiu5();
+    printf("\n");
+    
+    return 0;
+}
+
