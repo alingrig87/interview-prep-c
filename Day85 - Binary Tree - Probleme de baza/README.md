@@ -2,65 +2,147 @@
 
 ## 📚 Teorie
 
-### Probleme de Bază
+### Probleme de Bază cu Binary Trees
 
-1. **Sumă Toate Elementele**
-2. **Găsire Maxim și Minim**
-3. **Numărare Noduri Interne**
-4. **Găsire Părinte**
-5. **Verificare Tree Identic**
+Rezolvă probleme fundamentale cu binary trees folosind conceptele învățate.
 
-### Sumă Elemente
+### Analogie din Viața Reală
+
+Imaginează-ți că **rezolvi probleme practice**:
+- Aplici conceptele învățate
+- Rezolvi probleme reale
+- Optimizezi soluțiile
+- Rezultatul: înțelegere profundă
+
+### 1. Count Nodes
+
+Numără nodurile dintr-un binary tree.
 
 ```c
-int sumTree(struct TreeNode* root) {
-    if (root == NULL) return 0;
-    return root->data + sumTree(root->left) + sumTree(root->right);
+int numara_noduri(struct TreeNode* root) {
+    if (root == NULL) {
+        return 0;
+    }
+    
+    return 1 + numara_noduri(root->left) + numara_noduri(root->right);
 }
 ```
 
-### Maxim și Minim
+### 2. Count Leaves
+
+Numără frunzele (noduri fără copii).
 
 ```c
-int findMax(struct TreeNode* root) {
-    if (root == NULL) return INT_MIN;
+int numara_frunze(struct TreeNode* root) {
+    if (root == NULL) {
+        return 0;
+    }
+    
+    if (root->left == NULL && root->right == NULL) {
+        return 1;  // Este frunză
+    }
+    
+    return numara_frunze(root->left) + numara_frunze(root->right);
+}
+```
+
+### 3. Sum of All Nodes
+
+Calculează suma tuturor nodurilor.
+
+```c
+int suma_noduri(struct TreeNode* root) {
+    if (root == NULL) {
+        return 0;
+    }
+    
+    return root->data + 
+           suma_noduri(root->left) + 
+           suma_noduri(root->right);
+}
+```
+
+### 4. Maximum Value
+
+Găsește valoarea maximă din tree.
+
+```c
+int valoare_maxima(struct TreeNode* root) {
+    if (root == NULL) {
+        return INT_MIN;
+    }
     
     int max = root->data;
-    int leftMax = findMax(root->left);
-    int rightMax = findMax(root->right);
+    int left_max = valoare_maxima(root->left);
+    int right_max = valoare_maxima(root->right);
     
-    if (leftMax > max) max = leftMax;
-    if (rightMax > max) max = rightMax;
+    if (left_max > max) max = left_max;
+    if (right_max > max) max = right_max;
     
     return max;
 }
 ```
 
-### Numărare Noduri Interne
+### 5. Same Tree
+
+Verifică dacă două tree-uri sunt identice.
 
 ```c
-int countInternalNodes(struct TreeNode* root) {
-    if (root == NULL || (root->left == NULL && root->right == NULL)) {
-        return 0; // Frunză
+int same_tree(struct TreeNode* p, struct TreeNode* q) {
+    if (p == NULL && q == NULL) {
+        return 1;  // Ambele NULL
     }
     
-    return 1 + countInternalNodes(root->left) + countInternalNodes(root->right);
+    if (p == NULL || q == NULL) {
+        return 0;  // Unul NULL, altul nu
+    }
+    
+    return (p->data == q->data) &&
+           same_tree(p->left, q->left) &&
+           same_tree(p->right, q->right);
 }
 ```
 
+### Complexitate
+
+- **Toate problemele**: O(n) timp - parcurg toate nodurile
+- **Spațiu**: O(h) - stivă de recursivitate
+
+### Exemple din Viața Reală
+
+1. **Count nodes**: Numără elementele
+2. **Count leaves**: Numără elementele finale
+3. **Sum**: Calculează totalul
+4. **Max**: Găsește maximul
+5. **Same**: Compară structuri
+
 ## 🎯 Concepte Cheie
 
-1. **Probleme de bază**: Operații fundamentale
-2. **Recursivitate**: Natural pentru trees
-3. **Base case**: NULL sau frunză
+1. **Recursivitate**: Natural pentru tree-uri
+2. **Base case**: NULL check
+3. **Divide and conquer**: Rezolvă subarborii
+4. **O(n) timp**: Parcurge toate nodurile
 
 ## 📝 Exemple Practice
 
-Rezolvă probleme de bază pe binary trees.
+```c
+// Găsește numărul de noduri interne (cu cel puțin un copil)
+int numara_noduri_interne(struct TreeNode* root) {
+    if (root == NULL || (root->left == NULL && root->right == NULL)) {
+        return 0;  // NULL sau frunză
+    }
+    
+    return 1 + numara_noduri_interne(root->left) + 
+               numara_noduri_interne(root->right);
+}
+```
 
 ## 🔗 Legături
 
-- Concepte anterioare: Căutare Element (Day 84)
-- Concepte următoare: Validare BST (Day 86)
+- Concepte anterioare: Binary Tree - Căutare Element (Day 84)
+- Concepte următoare: Binary Tree - Validare BST (Day 86)
 
+## 💻 Probleme LeetCode
 
+- [Same Tree](https://leetcode.com/problems/same-tree/)
+- [Count Complete Tree Nodes](https://leetcode.com/problems/count-complete-tree-nodes/)

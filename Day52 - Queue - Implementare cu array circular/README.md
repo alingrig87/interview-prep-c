@@ -2,70 +2,193 @@
 
 ## 📚 Teorie
 
-### Queue Circular
+### Implementare Queue cu Array Circular
 
-Un queue circular folosește un array și tratează sfârșitul ca fiind conectat la început.
+Implementează o coadă folosind un array circular pentru eficiență maximă.
+
+### Analogie din Viața Reală
+
+Imaginează-ți un **carusel la parcul de distracții**:
+- Caruselul are un număr fix de locuri
+- Când ajungi la sfârșit, revii la început
+- Poți adăuga și elimina persoane continuu
+- Rezultatul: utilizare eficientă a spațiului
 
 ### Structură
 
 ```c
 #define MAX_SIZE 100
 
-struct Queue {
-    int data[MAX_SIZE];
-    int front;
-    int rear;
-    int size;
+struct CircularQueue {
+    int arr[MAX_SIZE];
+    int front;   // Index-ul elementului de la început
+    int rear;    // Index-ul unde se adaugă următorul element
+    int size;    // Numărul de elemente
 };
 ```
 
-### Enqueue
+### Inițializare
 
 ```c
-void enqueue(struct Queue* q, int value) {
-    if (q->size >= MAX_SIZE) {
-        printf("Queue overflow!\n");
-        return;
-    }
-    q->data[q->rear] = value;
-    q->rear = (q->rear + 1) % MAX_SIZE;
-    q->size++;
+void init_queue(struct CircularQueue* q) {
+    q->front = 0;
+    q->rear = -1;
+    q->size = 0;
 }
 ```
 
-### Dequeue
+### Enqueue (Adaugă Element)
 
 ```c
-int dequeue(struct Queue* q) {
-    if (isEmpty(q)) {
+int enqueue(struct CircularQueue* q, int data) {
+    // Verifică dacă coada este plină
+    if (q->size >= MAX_SIZE) {
+        printf("Coada este plină!\n");
+        return 0;  // Eșec
+    }
+    
+    // Adaugă element la rear
+    q->rear = (q->rear + 1) % MAX_SIZE;  // Circular
+    q->arr[q->rear] = data;
+    q->size++;
+    
+    return 1;  // Succes
+}
+```
+
+### Dequeue (Elimină Element)
+
+```c
+int dequeue(struct CircularQueue* q) {
+    // Verifică dacă coada este goală
+    if (q->size == 0) {
+        printf("Coada este goală!\n");
+        return -1;  // Eroare
+    }
+    
+    // Elimină element de la front
+    int data = q->arr[q->front];
+    q->front = (q->front + 1) % MAX_SIZE;  // Circular
+    q->size--;
+    
+    return data;
+}
+```
+
+### Front (Vezi Elementul de la Început)
+
+```c
+int front(struct CircularQueue* q) {
+    if (q->size == 0) {
+        printf("Coada este goală!\n");
         return -1;
     }
-    int value = q->data[q->front];
-    q->front = (q->front + 1) % MAX_SIZE;
-    q->size--;
-    return value;
+    
+    return q->arr[q->front];
 }
 ```
+
+### Rear (Vezi Elementul de la Sfârșit)
+
+```c
+int rear(struct CircularQueue* q) {
+    if (q->size == 0) {
+        printf("Coada este goală!\n");
+        return -1;
+    }
+    
+    return q->arr[q->rear];
+}
+```
+
+### isEmpty (Verifică dacă este Goală)
+
+```c
+int is_empty(struct CircularQueue* q) {
+    return q->size == 0;
+}
+```
+
+### isFull (Verifică dacă este Plină)
+
+```c
+int is_full(struct CircularQueue* q) {
+    return q->size >= MAX_SIZE;
+}
+```
+
+### Complexitate
+
+- **Enqueue**: O(1)
+- **Dequeue**: O(1)
+- **Front**: O(1)
+- **Spațiu**: O(n) - unde n este dimensiunea maximă
 
 ### Avantaje
 
-- Reutilizează spațiul
-- Eficient O(1)
-- Implementare simplă
+- ✅ Utilizare eficientă a spațiului
+- ✅ Operații O(1)
+- ✅ Nu necesită mutarea elementelor
+- ✅ Cache-friendly
+
+### Dezavantaje
+
+- ❌ Dimensiune fixă
+- ❌ Trebuie să ții evidența size-ului
+
+### De Ce Circular?
+
+**Fără circular**: Când rear ajunge la sfârșit, trebuie să muți toate elementele sau să resetezi indicii (ineficient).
+
+**Cu circular**: Când rear ajunge la sfârșit, revine la început (eficient).
+
+### Exemplu
+
+```
+MAX_SIZE = 5
+
+Enqueue(1): front=0, rear=0, [1, _, _, _, _]
+Enqueue(2): front=0, rear=1, [1, 2, _, _, _]
+Enqueue(3): front=0, rear=2, [1, 2, 3, _, _]
+Dequeue():   front=1, rear=2, [_, 2, 3, _, _]
+Enqueue(4): front=1, rear=3, [_, 2, 3, 4, _]
+Enqueue(5): front=1, rear=4, [_, 2, 3, 4, 5]
+Enqueue(6): front=1, rear=0, [6, 2, 3, 4, 5] ← Circular!
+```
 
 ## 🎯 Concepte Cheie
 
-1. **Circular**: Sfârșitul se conectează la început
-2. **Modulo**: (index + 1) % MAX_SIZE
-3. **Front & Rear**: Două pointeri
+1. **Modulo pentru circular**: `(index + 1) % MAX_SIZE`
+2. **Front & Rear**: Două indici pentru capete
+3. **Size tracking**: Menține numărul de elemente
+4. **O(1) operații**: Toate operațiile sunt constante
 
 ## 📝 Exemple Practice
 
-Implementează un queue circular complet.
+```c
+// Afișează toate elementele cozii (fără să le elimine)
+void afisare_queue(struct CircularQueue* q) {
+    if (is_empty(q)) {
+        printf("Coada este goală\n");
+        return;
+    }
+    
+    printf("Coada (de la front la rear): ");
+    int index = q->front;
+    for (int i = 0; i < q->size; i++) {
+        printf("%d ", q->arr[index]);
+        index = (index + 1) % MAX_SIZE;
+    }
+    printf("\n");
+}
+```
 
 ## 🔗 Legături
 
-- Concepte anterioare: Queue Concept (Day 51)
-- Concepte următoare: Queue cu Linked List (Day 53)
+- Concepte anterioare: Queue - Introducere Concept FIFO (Day 51)
+- Concepte următoare: Queue - Implementare cu Linked List (Day 53)
 
+## 💻 Probleme LeetCode
 
+- [Design Circular Queue](https://leetcode.com/problems/design-circular-queue/)
+- [Design Circular Deque](https://leetcode.com/problems/design-circular-deque/)

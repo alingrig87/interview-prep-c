@@ -4,51 +4,83 @@
 
 ### Ce este un Set?
 
-Un **Set** este o structură de date care stochează elemente unice, fără duplicate.
+Un **Set** este o structură de date care stochează elemente unice, fără duplicate, și permite verificare rapidă a apartenenței.
 
-### Proprietăți
+### Analogie din Viața Reală
 
-1. **Unicitate**: Fără duplicate
-2. **Rapid lookup**: O(1) verificare existență
-3. **Operații**: Add, remove, contains
+Imaginează-ți o **colecție de timbre unice**:
+- Fiecare timbru apare o singură dată
+- Poți verifica rapid dacă ai un timbru specific
+- Poți adăuga timbre noi (dacă nu le ai deja)
+- Rezultatul: colecție organizată fără duplicate
 
-### Implementare
+### Operații Principale
 
-Set-urile sunt de obicei implementate folosind hash table.
+1. **Add**: Adaugă un element (dacă nu există deja)
+2. **Remove**: Elimină un element
+3. **Contains**: Verifică dacă un element există
+4. **Size**: Returnează numărul de elemente
+5. **Union**: Combină două set-uri
+6. **Intersection**: Găsește elementele comune
+7. **Difference**: Găsește diferența
 
-### Operații
+### Caracteristici
 
-- **add(element)**: Adaugă element (dacă nu există)
-- **remove(element)**: Șterge element
-- **contains(element)**: Verifică existență
-- **size()**: Dimensiunea set-ului
-- **isEmpty()**: Verifică dacă este gol
+- **Elemente unice**: Nu permite duplicate
+- **Verificare rapidă**: O(1) pentru contains
+- **Fără ordine**: Elementele nu sunt ordonate (în general)
+- **Implementare**: De obicei cu hash table
 
-### Aplicații
+### Exemple din Viața Reală
 
-- Duplicate detection
-- Membership testing
-- Set operations (union, intersection)
+1. **Colecție timbre**: Fiecare timbru apare o dată
+2. **Listă prieteni**: Fiecare prieten apare o dată
+3. **Tag-uri unice**: Fiecare tag apare o dată
+4. **ID-uri unice**: Fiecare ID apare o dată
 
-### Complexitate
+### Avantaje
 
-- **Add**: O(1) mediu
-- **Remove**: O(1) mediu
-- **Contains**: O(1) mediu
+- ✅ Verificare rapidă O(1) pentru contains
+- ✅ Garantă elemente unice
+- ✅ Operații de set eficiente
+- ✅ Simplu de folosit
+
+### Dezavantaje
+
+- ❌ Nu menține ordinea (în general)
+- ❌ Nu permite duplicate
+- ❌ Memorie suplimentară pentru hash table
+
+### Când să Folosești Set
+
+✅ **Folosește când**:
+- Ai nevoie de elemente unice
+- Verificare frecventă a apartenenței
+- Operații de set (union, intersection)
+- Eliminare duplicate
 
 ## 🎯 Concepte Cheie
 
-1. **Unicitate**: Fără duplicate
+1. **Elemente unice**: Fără duplicate
 2. **Hash table**: Implementare eficientă
-3. **O(1)**: Operații rapide
+3. **O(1) contains**: Verificare rapidă
+4. **Set operations**: Union, intersection, difference
 
 ## 📝 Exemple Practice
 
-Implementează operațiile de bază ale unui set.
+```c
+// Exemplu simplu de utilizare
+// Add: Adaugă element (dacă nu există)
+// Contains: Verifică existență
+// Remove: Elimină element
+```
 
 ## 🔗 Legături
 
-- Concepte anterioare: Hash Tables (Day 61-70)
-- Concepte următoare: Implementare Hash Table (Day 72)
+- Concepte anterioare: Hash Table - Probleme Complexe (Day 70)
+- Concepte următoare: Set - Implementare cu Hash Table (Day 72)
 
+## 💻 Probleme LeetCode
 
+- [Design HashSet](https://leetcode.com/problems/design-hashset/)
+- [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)

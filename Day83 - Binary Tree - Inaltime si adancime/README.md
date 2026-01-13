@@ -2,63 +2,135 @@
 
 ## 📚 Teorie
 
-### Înălțime Tree
+### Înălțime și Adâncime
 
-Înălțimea = numărul de muchii de la root la frunza cea mai îndepărtată.
+**Înălțimea** unui nod este distanța de la nod la cea mai îndepărtată frunză.
+**Adâncimea** unui nod este distanța de la root la nod.
 
-### Algoritm
+### Analogie din Viața Reală
+
+Imaginează-ți un **copac real**:
+- **Adâncime**: Cât de adânc este rădăcina în pământ
+- **Înălțime**: Cât de înalt este copacul
+- Rezultatul: măsurători precise ale structurii
+
+### Înălțime Recursivă
 
 ```c
-int height(struct TreeNode* root) {
-    if (root == NULL) return -1; // sau 0, depinde de definiție
+int inaltime_arbore(struct TreeNode* root) {
+    if (root == NULL) {
+        return -1;  // Sau 0, depinde de definiție
+    }
     
-    int leftHeight = height(root->left);
-    int rightHeight = height(root->right);
+    int inaltime_stanga = inaltime_arbore(root->left);
+    int inaltime_dreapta = inaltime_arbore(root->right);
     
-    return 1 + max(leftHeight, rightHeight);
+    return 1 + (inaltime_stanga > inaltime_dreapta ? 
+                inaltime_stanga : inaltime_dreapta);
 }
 ```
 
-### Adâncime Nod
-
-Adâncimea = numărul de muchii de la root la nod.
+### Adâncime Recursivă
 
 ```c
-int depth(struct TreeNode* root, struct TreeNode* target, int currentDepth) {
-    if (root == NULL) return -1;
-    if (root == target) return currentDepth;
+void adancime_noduri(struct TreeNode* root, int adancime, int* max_adancime) {
+    if (root == NULL) {
+        return;
+    }
     
-    int left = depth(root->left, target, currentDepth + 1);
-    if (left != -1) return left;
+    if (adancime > *max_adancime) {
+        *max_adancime = adancime;
+    }
     
-    return depth(root->right, target, currentDepth + 1);
+    adancime_noduri(root->left, adancime + 1, max_adancime);
+    adancime_noduri(root->right, adancime + 1, max_adancime);
 }
 ```
 
-### Relație
+### Înălțime Iterativă (BFS)
 
-- **Înălțime**: Maximul adâncimilor tuturor nodurilor
-- **Adâncime root**: 0
-- **Înălțime root**: Înălțimea întregului tree
+```c
+int inaltime_BFS(struct TreeNode* root) {
+    if (root == NULL) return 0;
+    
+    struct TreeNode* queue[1000];
+    int front = 0, rear = -1;
+    int inaltime = 0;
+    
+    rear++;
+    queue[rear] = root;
+    
+    while (front <= rear) {
+        int size = rear - front + 1;
+        inaltime++;
+        
+        for (int i = 0; i < size; i++) {
+            struct TreeNode* current = queue[front];
+            front++;
+            
+            if (current->left != NULL) {
+                rear++;
+                queue[rear] = current->left;
+            }
+            
+            if (current->right != NULL) {
+                rear++;
+                queue[rear] = current->right;
+            }
+        }
+    }
+    
+    return inaltime;
+}
+```
 
 ### Complexitate
 
-- **Timp**: O(n)
-- **Spațiu**: O(h) - pentru call stack
+- **Timp**: O(n) - parcurge toate nodurile
+- **Spațiu Recursiv**: O(h)
+- **Spațiu BFS**: O(w)
+
+### Exemple din Viața Reală
+
+1. **Înălțime**: Măsoară structura
+2. **Adâncime**: Măsoară distanța de la root
+3. **Analiză**: Evaluează structura tree-ului
 
 ## 🎯 Concepte Cheie
 
-1. **Înălțime**: Maximul adâncimilor
+1. **Înălțime**: Distanța la cea mai îndepărtată frunză
 2. **Adâncime**: Distanța de la root
-3. **Recursiv**: Calculează recursiv
+3. **Recursivitate**: Natural pentru calcul
+4. **O(n) timp**: Parcurge toate nodurile
 
 ## 📝 Exemple Practice
 
-Calculează înălțimea și adâncimea unui tree.
+```c
+// Găsește adâncimea unui nod specific
+int adancime_nod(struct TreeNode* root, int target, int adancime) {
+    if (root == NULL) {
+        return -1;
+    }
+    
+    if (root->data == target) {
+        return adancime;
+    }
+    
+    int left = adancime_nod(root->left, target, adancime + 1);
+    if (left != -1) {
+        return left;
+    }
+    
+    return adancime_nod(root->right, target, adancime + 1);
+}
+```
 
 ## 🔗 Legături
 
-- Concepte anterioare: DFS vs BFS (Day 82)
-- Concepte următoare: Căutare Element (Day 84)
+- Concepte anterioare: Binary Tree - DFS vs BFS (Day 82)
+- Concepte următoare: Binary Tree - Căutare Element (Day 84)
 
+## 💻 Probleme LeetCode
 
+- [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
+- [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/)

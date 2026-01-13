@@ -2,49 +2,90 @@
 
 ## 📚 Teorie
 
-### Level Order Traversal
+### Level Order Traversal (BFS)
 
-Parcurge tree-ul nivel cu nivel, de la stânga la dreapta, folosind BFS.
+Parcurge arborele nivel cu nivel, de la sus în jos, folosind BFS.
+
+### Analogie din Viața Reală
+
+Imaginează-ți că **citești o carte pagină cu pagină**:
+- Începi cu pagina 1 (nivelul 0)
+- Apoi pagina 2 (nivelul 1)
+- Continuă pagină cu pagină
+- Rezultatul: citire sistematică nivel cu nivel
 
 ### Algoritm cu Queue
 
 ```c
-void levelOrder(struct TreeNode* root) {
-    if (root == NULL) return;
+void level_order_BFS(struct TreeNode* root) {
+    if (root == NULL) {
+        return;
+    }
     
-    struct Queue queue;
-    initQueue(&queue);
-    enqueue(&queue, root);
+    struct TreeNode* queue[1000];
+    int front = 0, rear = -1;
     
-    while (!isEmpty(&queue)) {
-        struct TreeNode* node = dequeue(&queue);
-        printf("%d ", node->data);
+    rear++;
+    queue[rear] = root;
+    
+    while (front <= rear) {
+        struct TreeNode* current = queue[front];
+        front++;
         
-        if (node->left != NULL) enqueue(&queue, node->left);
-        if (node->right != NULL) enqueue(&queue, node->right);
+        printf("%d ", current->data);
+        
+        if (current->left != NULL) {
+            rear++;
+            queue[rear] = current->left;
+        }
+        
+        if (current->right != NULL) {
+            rear++;
+            queue[rear] = current->right;
+        }
     }
 }
 ```
 
-### Separare pe Nivele
+### Level Order cu Separare Niveluri
 
 ```c
-void levelOrderSeparated(struct TreeNode* root) {
-    struct Queue queue;
-    initQueue(&queue);
-    enqueue(&queue, root);
+void level_order_cu_niveluri(struct TreeNode* root) {
+    if (root == NULL) {
+        return;
+    }
     
-    while (!isEmpty(&queue)) {
-        int levelSize = queue.size;
+    struct TreeNode* queue[1000];
+    int front = 0, rear = -1;
+    int nivel = 0;
+    
+    rear++;
+    queue[rear] = root;
+    
+    while (front <= rear) {
+        int size_nivel = rear - front + 1;
         
-        for (int i = 0; i < levelSize; i++) {
-            struct TreeNode* node = dequeue(&queue);
-            printf("%d ", node->data);
+        printf("Nivel %d: ", nivel);
+        
+        for (int i = 0; i < size_nivel; i++) {
+            struct TreeNode* current = queue[front];
+            front++;
             
-            if (node->left != NULL) enqueue(&queue, node->left);
-            if (node->right != NULL) enqueue(&queue, node->right);
+            printf("%d ", current->data);
+            
+            if (current->left != NULL) {
+                rear++;
+                queue[rear] = current->left;
+            }
+            
+            if (current->right != NULL) {
+                rear++;
+                queue[rear] = current->right;
+            }
         }
-        printf("\n"); // Separare nivel
+        
+        printf("\n");
+        nivel++;
     }
 }
 ```
@@ -52,27 +93,64 @@ void levelOrderSeparated(struct TreeNode* root) {
 ### Complexitate
 
 - **Timp**: O(n)
-- **Spațiu**: O(n) - pentru queue
+- **Spațiu**: O(w) - unde w este lățimea maximă
+
+### Exemple din Viața Reală
+
+1. **Printare ierarhie**: Afișează structura nivel cu nivel
+2. **BFS**: Explorează în lățime
+3. **Analiză niveluri**: Analizează fiecare nivel separat
 
 ## 🎯 Concepte Cheie
 
-1. **BFS**: Breadth-First Search
-2. **Queue**: Menține ordinea nivel cu nivel
-3. **Level by level**: Explorează nivel cu nivel
+1. **Queue pentru BFS**: FIFO menține ordinea nivelurilor
+2. **Nivel cu nivel**: Procesează sistematic
+3. **O(n) timp**: Parcurge toate nodurile
+4. **O(w) spațiu**: Lățimea maximă
 
 ## 📝 Exemple Practice
 
-Parcurge tree-ul în level order cu separare pe nivele.
+```c
+// Găsește înălțimea folosind BFS
+int inaltime_BFS(struct TreeNode* root) {
+    if (root == NULL) return 0;
+    
+    struct TreeNode* queue[1000];
+    int front = 0, rear = -1;
+    int inaltime = 0;
+    
+    rear++;
+    queue[rear] = root;
+    
+    while (front <= rear) {
+        int size = rear - front + 1;
+        inaltime++;
+        
+        for (int i = 0; i < size; i++) {
+            struct TreeNode* current = queue[front];
+            front++;
+            
+            if (current->left != NULL) {
+                rear++;
+                queue[rear] = current->left;
+            }
+            
+            if (current->right != NULL) {
+                rear++;
+                queue[rear] = current->right;
+            }
+        }
+    }
+    
+    return inaltime;
+}
+```
 
 ## 🔗 Legături
 
-- Concepte anterioare: Postorder (Day 80)
-- Concepte următoare: DFS vs BFS (Day 82)
+- Concepte anterioare: Binary Tree - Parcurgere Postorder (Day 80)
+- Concepte următoare: Binary Tree - DFS vs BFS (Day 82)
 
 ## 💻 Probleme LeetCode
 
 - [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/)
-- [Binary Tree Zigzag Level Order Traversal](https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/)
-- [Average of Levels in Binary Tree](https://leetcode.com/problems/average-of-levels-in-binary-tree/)
-
-

@@ -2,60 +2,95 @@
 
 ## 📚 Teorie
 
-### Ce este un Hash Table?
+### Ce este o Hash Table?
 
-Un **Hash Table** (tabelă hash) este o structură de date care stochează perechi cheie-valoare și permite acces rapid O(1) în medie.
+O **Hash Table** (tabelă hash) este o structură de date care stochează perechi cheie-valoare și permite acces rapid O(1) în medie prin folosirea unei funcții hash.
 
-### Analogie: Catalog de Bibliotecă
+### Analogie din Viața Reală
 
-Imaginează-ți un catalog de bibliotecă:
-- Fiecare carte are un număr (hash)
-- Numărul te duce direct la raftul corect
-- Acces rapid la informație
+Imaginează-ți un **catalog de bibliotecă**:
+- Fiecare carte are un număr unic (cheia)
+- Numărul te duce direct la raftul unde este cartea (valoarea)
+- Nu trebuie să cauți prin toate cărțile - acces direct
+- Rezultatul: găsire rapidă a oricărei cărți
 
 ### Funcție Hash
 
-O funcție hash transformă o cheie într-un index:
+O **funcție hash** transformă o cheie într-un index în tabelă.
+
+```c
+int hash_function(int key, int table_size) {
+    return key % table_size;
+}
 ```
-hash(key) → index
-```
 
-### Proprietăți Funcție Hash
+### Caracteristici
 
-1. **Deterministă**: Aceeași cheie → același hash
-2. **Uniformă**: Distribuie uniform cheile
-3. **Rapidă**: Calcul O(1)
+- **Acces rapid**: O(1) în medie pentru inserare, căutare, ștergere
+- **Funcție hash**: Transformă cheia în index
+- **Coliziuni**: Două chei pot avea același hash (trebuie rezolvate)
+- **Load factor**: Raportul între numărul de elemente și dimensiunea tabelului
 
-### Coliziuni
+### Exemple din Viața Reală
 
-Când două chei au același hash → **coliziune**
+1. **Dicționar**: Cuvânt (cheie) → definiție (valoare)
+2. **Agenda telefonică**: Nume (cheie) → număr telefon (valoare)
+3. **Cache**: URL (cheie) → conținut (valoare)
+4. **Database index**: ID (cheie) → înregistrare (valoare)
 
-### Complexitate
+### Avantaje
 
-- **Insert**: O(1) mediu, O(n) worst case
-- **Search**: O(1) mediu, O(n) worst case
-- **Delete**: O(1) mediu, O(n) worst case
-- **Spațiu**: O(n)
+- ✅ Acces foarte rapid O(1) în medie
+- ✅ Eficient pentru multe operații
+- ✅ Flexibil pentru diverse tipuri de chei
+- ✅ Scalabil
+
+### Dezavantaje
+
+- ❌ Coliziuni (trebuie gestionate)
+- ❌ Worst case O(n) dacă toate cheile colidează
+- ❌ Nu menține ordinea
+- ❌ Memorie suplimentară
+
+### Când să Folosești Hash Table
+
+✅ **Folosește când**:
+- Ai nevoie de acces rapid O(1)
+- Căutare frecventă
+- Nu ai nevoie de ordine
+- Mapping cheie-valoare
+
+❌ **Evită când**:
+- Ai nevoie de ordine sortată
+- Worst case O(n) este inacceptabil
+- Memoria este foarte limitată
 
 ## 🎯 Concepte Cheie
 
-1. **Hash function**: Transformă cheia în index
+1. **Funcție hash**: Transformă cheia în index
 2. **Coliziuni**: Două chei cu același hash
-3. **O(1) mediu**: Acces rapid în medie
+3. **Load factor**: Măsură a ocupării tabelului
+4. **O(1) mediu**: Performanță excelentă în practică
 
 ## 📝 Exemple Practice
 
-Implementează o funcție hash simplă.
+```c
+// Funcție hash simplă pentru string-uri
+int hash_string(char* key, int table_size) {
+    int hash = 0;
+    for (int i = 0; key[i] != '\0'; i++) {
+        hash = (hash * 31 + key[i]) % table_size;
+    }
+    return hash;
+}
+```
 
 ## 🔗 Legături
 
-- Concepte anterioare: Stack & Queue (Day 41-60)
-- Concepte următoare: Funcții Hash (Day 62)
+- Concepte anterioare: Recapitulare Stack și Queue (Day 60)
+- Concepte următoare: Hash Table - Funcții Hash (Day 62)
 
 ## 💻 Probleme LeetCode
 
-- [Hash Table Tag](https://leetcode.com/tag/hash-table/)
 - [Design HashMap](https://leetcode.com/problems/design-hashmap/)
 - [Design HashSet](https://leetcode.com/problems/design-hashset/)
-
-

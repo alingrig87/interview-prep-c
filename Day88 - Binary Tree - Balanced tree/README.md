@@ -2,63 +2,111 @@
 
 ## 📚 Teorie
 
-### Ce este un Balanced Tree?
+### Balanced Binary Tree
 
-Un tree este balansat dacă diferența de înălțime între subarbori ≤ 1.
+Un tree este **balanced** dacă diferența de înălțime între subarborii stâng și drept este ≤ 1 pentru fiecare nod.
 
-### Verificare Balansat
+### Analogie din Viața Reală
+
+Imaginează-ți un **copac echilibrat**:
+- Rămâne vertical, nu se înclină prea mult
+- Ambele părți sunt echilibrate
+- Rezultatul: structură stabilă și echilibrată
+
+### Algoritm Optimizat
 
 ```c
-int isBalanced(struct TreeNode* root) {
-    if (root == NULL) return 1;
+int inaltime_balanced(struct TreeNode* root, int* este_balanced) {
+    if (root == NULL) {
+        return 0;
+    }
     
-    int leftHeight = height(root->left);
-    int rightHeight = height(root->right);
+    int inaltime_stanga = inaltime_balanced(root->left, este_balanced);
+    int inaltime_dreapta = inaltime_balanced(root->right, este_balanced);
     
-    if (abs(leftHeight - rightHeight) > 1) return 0;
+    // Verifică dacă este balanced
+    if (abs(inaltime_stanga - inaltime_dreapta) > 1) {
+        *este_balanced = 0;
+    }
     
-    return isBalanced(root->left) && isBalanced(root->right);
+    return 1 + (inaltime_stanga > inaltime_dreapta ? 
+                inaltime_stanga : inaltime_dreapta);
+}
+
+int este_balanced(struct TreeNode* root) {
+    int este_balanced = 1;
+    inaltime_balanced(root, &este_balanced);
+    return este_balanced;
 }
 ```
 
-### Versiune Optimizată
+### Algoritm Simplu (Ineficient)
 
 ```c
-int checkBalanced(struct TreeNode* root, int* height) {
+int inaltime(struct TreeNode* root) {
+    if (root == NULL) return 0;
+    return 1 + (inaltime(root->left) > inaltime(root->right) ? 
+                inaltime(root->left) : inaltime(root->right));
+}
+
+int este_balanced_simplu(struct TreeNode* root) {
     if (root == NULL) {
-        *height = -1;
         return 1;
     }
     
-    int leftHeight, rightHeight;
-    int leftBalanced = checkBalanced(root->left, &leftHeight);
-    int rightBalanced = checkBalanced(root->right, &rightHeight);
+    int diff = abs(inaltime(root->left) - inaltime(root->right));
     
-    *height = 1 + max(leftHeight, rightHeight);
-    
-    return leftBalanced && rightBalanced && 
-           abs(leftHeight - rightHeight) <= 1;
+    return (diff <= 1) &&
+           este_balanced_simplu(root->left) &&
+           este_balanced_simplu(root->right);
 }
 ```
 
 ### Complexitate
 
-- **Timp**: O(n)
-- **Spațiu**: O(h)
+- **Optimizat**: O(n) timp, O(h) spațiu
+- **Simplu**: O(n²) timp - recalculează înălțimile
+
+### Exemple din Viața Reală
+
+1. **Echilibru**: Verifică stabilitatea structurii
+2. **Optimizare**: Tree-uri balanced sunt mai eficiente
+3. **AVL trees**: Baza pentru AVL trees
 
 ## 🎯 Concepte Cheie
 
-1. **Diferență înălțime**: ≤ 1 pentru balansare
+1. **Diferență înălțimi**: ≤ 1 pentru balanced
 2. **Optimizare**: Calculează înălțimea o singură dată
-3. **Recursiv**: Verifică recursiv subarborii
+3. **Recursivitate**: Verifică toți nodurile
+4. **O(n) optimizat**: Eficient
 
 ## 📝 Exemple Practice
 
-Verifică și balansează tree-uri.
+```c
+// Găsește toate nodurile care cauzează dezechilibru
+void noduri_dezechilibrate(struct TreeNode* root, int* max_dezechilibru) {
+    if (root == NULL) {
+        return;
+    }
+    
+    int inaltime_stanga = inaltime(root->left);
+    int inaltime_dreapta = inaltime(root->right);
+    int dezechilibru = abs(inaltime_stanga - inaltime_dreapta);
+    
+    if (dezechilibru > *max_dezechilibru) {
+        *max_dezechilibru = dezechilibru;
+    }
+    
+    noduri_dezechilibrate(root->left, max_dezechilibru);
+    noduri_dezechilibrate(root->right, max_dezechilibru);
+}
+```
 
 ## 🔗 Legături
 
-- Concepte anterioare: Symmetric Tree (Day 87)
-- Concepte următoare: Diametru (Day 89)
+- Concepte anterioare: Binary Tree - Symmetric Tree (Day 87)
+- Concepte următoare: Binary Tree - Diametru (Day 89)
 
+## 💻 Probleme LeetCode
 
+- [Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree/)

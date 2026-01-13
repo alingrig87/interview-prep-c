@@ -6,6 +6,14 @@
 
 Un **Binary Tree** este o structură de date arborescentă în care fiecare nod are maximum 2 copii (left și right).
 
+### Analogie din Viața Reală
+
+Imaginează-ți un **arbore genealogic**:
+- Fiecare persoană are maximum 2 părinți
+- Fiecare persoană poate avea copii
+- Structura se ramifică în jos
+- Rezultatul: ierarhie clară și organizată
+
 ### Structură Nod
 
 ```c
@@ -40,25 +48,52 @@ struct TreeNode {
 - Maximum noduri în tree de înălțime h: 2^(h+1) - 1
 - Minimum înălțime pentru n noduri: ⌈log₂(n+1)⌉ - 1
 
+### Exemple din Viața Reală
+
+1. **Arbore genealogic**: Relații de familie
+2. **Organigramă**: Ierarhie organizațională
+3. **Expresii matematice**: Structura expresiilor
+4. **Decizii**: Arbore de decizii
+
+### Avantaje
+
+- ✅ Structură ierarhică naturală
+- ✅ Eficient pentru căutare (BST)
+- ✅ Flexibil și adaptabil
+- ✅ Baza pentru multe structuri avansate
+
+### Dezavantaje
+
+- ❌ Nu este sortat automat (decât dacă e BST)
+- ❌ Poate deveni dezechilibrat
+- ❌ Acces nu este direct (trebuie parcurgere)
+
 ## 🎯 Concepte Cheie
 
 1. **Nod**: Unitatea de bază
 2. **Left & Right**: Doi copii
 3. **Recursivitate**: Structură recursivă naturală
+4. **Ierarhie**: Organizare pe nivele
 
 ## 📝 Exemple Practice
 
-Creează și manipulează binary trees.
+```c
+// Creează un nod nou
+struct TreeNode* creare_nod(int data) {
+    struct TreeNode* nod = (struct TreeNode*)malloc(sizeof(struct TreeNode));
+    nod->data = data;
+    nod->left = NULL;
+    nod->right = NULL;
+    return nod;
+}
+```
 
 ## 🔗 Legături
 
-- Concepte anterioare: Sets (Day 71-75)
-- Concepte următoare: Creare și Inserare (Day 77)
+- Concepte anterioare: Set - Probleme Practice (Day 75)
+- Concepte următoare: Binary Tree - Creare și Inserare (Day 77)
 
 ## 💻 Probleme LeetCode
 
 - [Binary Tree Tag](https://leetcode.com/tag/binary-tree/)
 - [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
-- [Same Tree](https://leetcode.com/problems/same-tree/)
-
-

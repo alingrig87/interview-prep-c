@@ -2,82 +2,194 @@
 
 ## 📚 Teorie
 
-### Găsire Duplicate
+### Detectare Duplicate cu Set
 
-Folosește set pentru a detecta duplicate eficient.
+Folosește set pentru a detecta și elimina duplicatele eficient.
 
-### Algoritm
+### Analogie din Viața Reală
+
+Imaginează-ți că **curăți o listă de contacte**:
+- Verifici fiecare nume
+- Dacă l-ai văzut deja, îl elimini
+- Păstrezi doar contactele unice
+- Rezultatul: listă curățată fără duplicate
+
+### Detectare Duplicate Simple
 
 ```c
-int* findDuplicates(int arr[], int n, int* returnSize) {
-    struct Set* seen = createSet();
-    struct Set* duplicates = createSet();
+int are_duplicate(int arr[], int n) {
+    HashSet* set = hash_set_create();
     
     for (int i = 0; i < n; i++) {
-        if (contains(seen, arr[i])) {
-            add(duplicates, arr[i]);
-        } else {
-            add(seen, arr[i]);
+        if (hash_set_contains(set, arr[i])) {
+            return 1;  // Are duplicate
         }
+        hash_set_add(set, arr[i]);
     }
     
-    // Returnează duplicatele
+    return 0;  // Nu are duplicate
 }
 ```
 
-### Verificare Duplicate
+### Găsire Toate Duplicatele
 
 ```c
-int hasDuplicates(int arr[], int n) {
-    struct Set* seen = createSet();
+void gaseste_toate_duplicatele(int arr[], int n, int rezultat[], int* count) {
+    HashSet* vazute = hash_set_create();
+    HashSet* duplicate = hash_set_create();
+    *count = 0;
     
     for (int i = 0; i < n; i++) {
-        if (contains(seen, arr[i])) {
-            return 1; // Are duplicate
+        if (hash_set_contains(vazute, arr[i])) {
+            // Este duplicat
+            if (!hash_set_contains(duplicate, arr[i])) {
+                hash_set_add(duplicate, arr[i]);
+                rezultat[(*count)++] = arr[i];
+            }
+        } else {
+            hash_set_add(vazute, arr[i]);
         }
-        add(seen, arr[i]);
     }
-    
-    return 0; // Nu are duplicate
 }
 ```
 
 ### Eliminare Duplicate
 
 ```c
-int removeDuplicates(int arr[], int n) {
-    struct Set* seen = createSet();
-    int writeIndex = 0;
+void elimina_duplicate(int arr[], int n, int rezultat[], int* count) {
+    HashSet* set = hash_set_create();
+    *count = 0;
     
     for (int i = 0; i < n; i++) {
-        if (!contains(seen, arr[i])) {
-            arr[writeIndex++] = arr[i];
-            add(seen, arr[i]);
+        if (!hash_set_contains(set, arr[i])) {
+            hash_set_add(set, arr[i]);
+            rezultat[(*count)++] = arr[i];
         }
     }
+}
+```
+
+### Găsire Primul Duplicat
+
+```c
+int primul_duplicat(int arr[], int n) {
+    HashSet* set = hash_set_create();
     
-    return writeIndex; // Noua dimensiune
+    for (int i = 0; i < n; i++) {
+        if (hash_set_contains(set, arr[i])) {
+            return arr[i];  // Primul duplicat
+        }
+        hash_set_add(set, arr[i]);
+    }
+    
+    return -1;  // Nu există duplicate
+}
+```
+
+### Găsire Duplicate în Range
+
+```c
+void duplicate_in_range(int arr[], int n, int stanga, int dreapta, 
+                        int rezultat[], int* count) {
+    HashSet* set = hash_set_create();
+    *count = 0;
+    
+    for (int i = stanga; i <= dreapta; i++) {
+        if (hash_set_contains(set, arr[i])) {
+            rezultat[(*count)++] = arr[i];
+        } else {
+            hash_set_add(set, arr[i]);
+        }
+    }
 }
 ```
 
 ### Complexitate
 
-- **Timp**: O(n)
-- **Spațiu**: O(n)
+- **Detectare**: O(n) timp, O(n) spațiu
+- **Eliminare**: O(n) timp, O(n) spațiu
+- **Găsire duplicate**: O(n) timp, O(n) spațiu
+
+### Exemple din Viața Reală
+
+1. **Curățare date**: Elimină duplicatele dintr-o bază de date
+2. **Validare**: Verifică dacă există duplicate
+3. **Analiză**: Găsește pattern-uri de duplicare
+4. **Optimizare**: Elimină date redundante
+
+### Aplicații
+
+#### Validare Email-uri Unice
+
+```c
+int emailuri_unice(char* emails[], int n) {
+    HashSet* set = hash_set_create();
+    
+    for (int i = 0; i < n; i++) {
+        // Normalizează email (lowercase, elimina . și +)
+        char* email_normalizat = normalizare_email(emails[i]);
+        
+        if (hash_set_contains_string(set, email_normalizat)) {
+            return 0;  // Duplicat găsit
+        }
+        hash_set_add_string(set, email_normalizat);
+    }
+    
+    return 1;  // Toate unice
+}
+```
+
+#### Detectare Cicluri în Array
+
+```c
+int are_ciclu_duplicate(int arr[], int n) {
+    HashSet* set = hash_set_create();
+    
+    for (int i = 0; i < n; i++) {
+        if (hash_set_contains(set, arr[i])) {
+            return 1;  // Ciclu detectat
+        }
+        hash_set_add(set, arr[i]);
+    }
+    
+    return 0;  // Nu are ciclu
+}
+```
 
 ## 🎯 Concepte Cheie
 
-1. **Set pentru tracking**: O(1) verificare
-2. **Eficiență**: O(n) în loc de O(n²)
-3. **Unicitate**: Set elimină duplicatele automat
+1. **Set pentru tracking**: Ține evidența elementelor văzute
+2. **O(1) contains**: Verificare rapidă
+3. **O(n) timp**: O singură parcurgere
+4. **Eficient**: Mult mai rapid decât sortare
 
 ## 📝 Exemple Practice
 
-Detectează și elimină duplicate folosind set.
+```c
+// Numără duplicatele
+int numara_duplicate(int arr[], int n) {
+    HashSet* vazute = hash_set_create();
+    HashSet* duplicate = hash_set_create();
+    
+    for (int i = 0; i < n; i++) {
+        if (hash_set_contains(vazute, arr[i])) {
+            hash_set_add(duplicate, arr[i]);
+        } else {
+            hash_set_add(vazute, arr[i]);
+        }
+    }
+    
+    return hash_set_size(duplicate);
+}
+```
 
 ## 🔗 Legături
 
-- Concepte anterioare: Union Intersection (Day 73)
-- Concepte următoare: Probleme Practice (Day 75)
+- Concepte anterioare: Set - Operații Union Intersection (Day 73)
+- Concepte următoare: Set - Probleme Practice (Day 75)
 
+## 💻 Probleme LeetCode
 
+- [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)
+- [Find All Duplicates in an Array](https://leetcode.com/problems/find-all-duplicates-in-an-array/)
+- [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)

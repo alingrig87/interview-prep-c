@@ -2,57 +2,85 @@
 
 ## 📚 Teorie
 
-### Ce este un Queue?
+### Ce este o Queue?
 
-Un **Queue** (coadă) este o structură de date liniară care urmează principiul **FIFO** (First In, First Out) - primul element introdus este primul eliminat.
+O **Queue** (coadă) este o structură de date liniară care urmează principiul **FIFO** (First In, First Out) - primul element introdus este primul eliminat.
 
-### Analogie: Coadă la Magazin
+### Analogie din Viața Reală
 
-Imaginează-ți o coadă la magazin:
-- Oamenii intră la sfârșit (enqueue)
-- Oamenii ies de la început (dequeue)
-- Primul venit este primul servit
+Imaginează-ți o **coadă la magazin**:
+- Primul client care vine este primul servit
+- Noii clienți se alătură la sfârșitul cozii
+- Clienții sunt serviți de la începutul cozii
+- Rezultatul: servire corectă în ordinea sosirii
 
 ### Operații Principale
 
-1. **Enqueue**: Adaugă element la sfârșit
-2. **Dequeue**: Elimină element de la început
-3. **Front**: Vezi elementul de la început
-4. **IsEmpty**: Verifică dacă coada este goală
+1. **Enqueue**: Adaugă un element la sfârșitul cozii (rear)
+2. **Dequeue**: Elimină și returnează elementul de la începutul cozii (front)
+3. **Front/Peek**: Returnează elementul de la început fără să-l elimine
+4. **isEmpty**: Verifică dacă coada este goală
+5. **Size**: Returnează numărul de elemente
 
-### Aplicații
+### Caracteristici
 
-- BFS (Breadth-First Search)
-- Scheduling
-- Print queue
-- Buffer management
+- **FIFO**: First In, First Out
+- **Două capete**: Front (ieșire) și Rear (intrare)
+- **Operații O(1)**: Enqueue și dequeue sunt constante
+- **Dimensiune**: Poate fi fixă sau dinamică
 
-### Complexitate
+### Exemple din Viața Reală
 
-- **Enqueue**: O(1)
-- **Dequeue**: O(1)
-- **Front**: O(1)
-- **Spațiu**: O(n)
+1. **Coadă la magazin**: Primul venit, primul servit
+2. **Print queue**: Documentele sunt printate în ordinea trimiterii
+3. **Task queue**: Task-urile sunt procesate în ordinea adăugării
+4. **BFS**: Parcurgere în lățime folosește queue
+5. **Message queue**: Mesajele sunt procesate în ordine
+
+### Avantaje
+
+- ✅ Operații rapide O(1)
+- ✅ Simplu de implementat
+- ✅ Natural pentru procesare în ordine
+- ✅ Eficient pentru BFS
+
+### Dezavantaje
+
+- ❌ Acces limitat (doar front și rear)
+- ❌ Nu poți accesa elemente din mijloc
+- ❌ Dimensiune limitată (dacă e fixă)
+
+### Când să Folosești Queue
+
+✅ **Folosește când**:
+- Ai nevoie de FIFO
+- Procesare în ordine
+- BFS
+- Task scheduling
+- Message processing
 
 ## 🎯 Concepte Cheie
 
-1. **FIFO**: First In, First Out
-2. **Front & Rear**: Două capete
-3. **Operații O(1)**: Enqueue, dequeue, front
+1. **FIFO**: Primul introdus, primul eliminat
+2. **Front & Rear**: Două capete pentru operații
+3. **Enqueue/Dequeue**: Operații principale
+4. **O(1)**: Operațiile sunt constante
 
 ## 📝 Exemple Practice
 
-Implementează operațiile de bază ale unui queue.
+```c
+// Exemplu simplu de utilizare
+// Enqueue: Adaugă element la sfârșit
+// Dequeue: Elimină element de la început
+// Front: Vezi elementul de la început
+```
 
 ## 🔗 Legături
 
-- Concepte anterioare: Stack (Day 41-50)
-- Concepte următoare: Queue cu Array (Day 52)
+- Concepte anterioare: Stack - Probleme Complexe (Day 50)
+- Concepte următoare: Queue - Implementare cu Array Circular (Day 52)
 
 ## 💻 Probleme LeetCode
 
-- [Queue Tag](https://leetcode.com/tag/queue/)
-- [Design Circular Queue](https://leetcode.com/problems/design-circular-queue/)
 - [Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks/)
-
-
+- [Design Circular Queue](https://leetcode.com/problems/design-circular-queue/)

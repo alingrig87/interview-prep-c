@@ -2,59 +2,134 @@
 
 ## 📚 Teorie
 
+### Creare și Inserare în Binary Tree
+
+Învață cum să creezi și să inserezi noduri într-un binary tree.
+
+### Analogie din Viața Reală
+
+Imaginează-ți că **construiești un arbore genealogic**:
+- Adaugi persoane una câte una
+- Fiecare persoană are locul ei în ierarhie
+- Poți adăuga la stânga sau la dreapta
+- Rezultatul: arbore complet și organizat
+
 ### Creare Nod
 
 ```c
-struct TreeNode* createNode(int data) {
-    struct TreeNode* newNode = (struct TreeNode*)malloc(sizeof(struct TreeNode));
-    newNode->data = data;
-    newNode->left = NULL;
-    newNode->right = NULL;
-    return newNode;
+struct TreeNode* creare_nod(int data) {
+    struct TreeNode* nod = (struct TreeNode*)malloc(sizeof(struct TreeNode));
+    nod->data = data;
+    nod->left = NULL;
+    nod->right = NULL;
+    return nod;
 }
 ```
 
 ### Inserare Level Order
 
 ```c
-struct TreeNode* insertLevelOrder(int arr[], int n, int i) {
-    if (i >= n || arr[i] == -1) return NULL;
+struct TreeNode* inserare_level_order(int arr[], int n) {
+    if (n == 0) return NULL;
     
-    struct TreeNode* root = createNode(arr[i]);
-    root->left = insertLevelOrder(arr, n, 2*i + 1);
-    root->right = insertLevelOrder(arr, n, 2*i + 2);
+    struct TreeNode* root = creare_nod(arr[0]);
+    struct TreeNode* queue[1000];
+    int front = 0, rear = -1;
+    
+    rear++;
+    queue[rear] = root;
+    int index = 1;
+    
+    while (front <= rear && index < n) {
+        struct TreeNode* current = queue[front];
+        front++;
+        
+        // Adaugă copil stâng
+        if (index < n) {
+            current->left = creare_nod(arr[index++]);
+            rear++;
+            queue[rear] = current->left;
+        }
+        
+        // Adaugă copil drept
+        if (index < n) {
+            current->right = creare_nod(arr[index++]);
+            rear++;
+            queue[rear] = current->right;
+        }
+    }
     
     return root;
 }
 ```
 
-### Creare din Array
+### Inserare Recursivă (Simplă)
 
-Pentru array `[1, 2, 3, 4, 5]`:
-- Root = arr[0] = 1
-- Left child = arr[1] = 2
-- Right child = arr[2] = 3
-- Left of 2 = arr[3] = 4
-- Right of 2 = arr[4] = 5
+```c
+struct TreeNode* inserare_recursiv(struct TreeNode* root, int data) {
+    if (root == NULL) {
+        return creare_nod(data);
+    }
+    
+    // Inserare simplă (nu respectă BST)
+    if (root->left == NULL) {
+        root->left = creare_nod(data);
+    } else if (root->right == NULL) {
+        root->right = creare_nod(data);
+    } else {
+        // Ambele copii există, inserează recursiv
+        if (rand() % 2 == 0) {
+            root->left = inserare_recursiv(root->left, data);
+        } else {
+            root->right = inserare_recursiv(root->right, data);
+        }
+    }
+    
+    return root;
+}
+```
 
 ### Complexitate
 
-- **Creare**: O(n)
-- **Inserare**: O(n)
+- **Creare nod**: O(1)
+- **Inserare level order**: O(n) timp, O(n) spațiu
+- **Inserare recursivă**: O(n) timp, O(h) spațiu
+
+### Exemple din Viața Reală
+
+1. **Construire arbore**: Creezi structura pas cu pas
+2. **Adăugare noduri**: Adaugi elemente în ierarhie
+3. **Organizare date**: Structurezi datele ierarhic
 
 ## 🎯 Concepte Cheie
 
-1. **Creare nod**: Alocare memorie
+1. **Creare nod**: Alocare memorie și inițializare
 2. **Level order**: Inserare nivel cu nivel
-3. **Array representation**: Reprezentare ca array
+3. **Recursivitate**: Inserare naturală recursivă
+4. **Queue pentru BFS**: Folosește queue pentru level order
 
 ## 📝 Exemple Practice
 
-Creează binary trees din array-uri.
+```c
+// Creează un binary tree complet din array
+struct TreeNode* creare_din_array(int arr[], int n, int index) {
+    if (index >= n || arr[index] == -1) {
+        return NULL;  // -1 indică NULL
+    }
+    
+    struct TreeNode* root = creare_nod(arr[index]);
+    root->left = creare_din_array(arr, n, 2 * index + 1);
+    root->right = creare_din_array(arr, n, 2 * index + 2);
+    
+    return root;
+}
+```
 
 ## 🔗 Legături
 
-- Concepte anterioare: Structură (Day 76)
-- Concepte următoare: Parcurgere Preorder (Day 78)
+- Concepte anterioare: Binary Tree - Introducere Structură (Day 76)
+- Concepte următoare: Binary Tree - Parcurgere Preorder (Day 78)
 
+## 💻 Probleme LeetCode
 
+- [Construct Binary Tree from Array](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/)

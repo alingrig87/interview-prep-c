@@ -2,77 +2,125 @@
 
 ## 📚 Teorie
 
-### Inorder Traversal
+### Parcurgere Inorder
 
-**Inorder**: Left → Root → Right
+**Inorder** (Left-Root-Right): Vizitează subarborele stâng, apoi root-ul, apoi subarborele drept.
+
+### Analogie din Viața Reală
+
+Imaginează-ți că **citești o carte**:
+- Citești pagina din stânga
+- Apoi pagina din mijloc
+- Apoi pagina din dreapta
+- Rezultatul: citire în ordine naturală
 
 ### Algoritm Recursiv
 
 ```c
-void inorder(struct TreeNode* root) {
-    if (root == NULL) return;
+void inorder_recursiv(struct TreeNode* root) {
+    if (root == NULL) {
+        return;
+    }
     
-    inorder(root->left);         // Apelează pentru left
-    printf("%d ", root->data);  // Procesează root
-    inorder(root->right);       // Apelează pentru right
+    // Procesează subarborele stâng
+    inorder_recursiv(root->left);
+    
+    // Procesează root
+    printf("%d ", root->data);
+    
+    // Procesează subarborele drept
+    inorder_recursiv(root->right);
 }
 ```
 
-### Algoritm Iterativ
+### Algoritm Iterativ (cu Stack)
 
 ```c
-void inorderIterative(struct TreeNode* root) {
-    struct Stack stack;
-    initStack(&stack);
+void inorder_iterativ(struct TreeNode* root) {
+    struct TreeNode* stack[1000];
+    int top = -1;
     struct TreeNode* current = root;
     
-    while (current != NULL || !isEmpty(&stack)) {
-        // Mergi la stânga cât poți
+    while (current != NULL || top >= 0) {
+        // Mergi la cel mai din stânga nod
         while (current != NULL) {
-            push(&stack, current);
+            top++;
+            stack[top] = current;
             current = current->left;
         }
         
-        // Pop și procesează
-        current = pop(&stack);
+        // Procesează nodul curent
+        current = stack[top];
+        top--;
         printf("%d ", current->data);
         
-        // Mergi la dreapta
+        // Mergi la subarborele drept
         current = current->right;
     }
 }
 ```
 
-### Exemplu
+### Cum Funcționează
 
-Tree: `1 -> 2, 3 -> 4, 5`
-Inorder: `4 2 5 1 3`
+```
+Tree:
+    1
+   / \
+  2   3
+ / \
+4   5
 
-### Aplicații
+Inorder: 4 -> 2 -> 5 -> 1 -> 3
+```
 
-- BST: Produce elemente sortate
-- Expression trees: Infix notation
-- Validare BST
+### Complexitate
+
+- **Timp**: O(n) - vizitează fiecare nod o dată
+- **Spațiu Recursiv**: O(h)
+- **Spațiu Iterativ**: O(h)
+
+### Exemple din Viața Reală
+
+1. **BST sortat**: Inorder dă elementele sortate
+2. **Expresii infix**: Afișează expresii în forma obișnuită
+3. **Printare sortată**: Afișează elementele sortate
 
 ## 🎯 Concepte Cheie
 
-1. **Root la mijloc**: Procesează root între copii
-2. **BST sortat**: În BST, inorder produce elemente sortate
-3. **Stack**: Pentru versiune iterativă
+1. **Left-Root-Right**: Ordinea de vizitare
+2. **BST sortat**: Inorder dă elementele sortate pentru BST
+3. **Stack pentru iterativ**: Menține nodurile de procesat
+4. **O(n) timp**: Parcurge toate nodurile
 
 ## 📝 Exemple Practice
 
-Parcurge tree-ul în inorder recursiv și iterativ.
+```c
+// Verifică dacă este BST (inorder trebuie să fie sortat)
+int este_BST_inorder(struct TreeNode* root, int* prev) {
+    if (root == NULL) {
+        return 1;
+    }
+    
+    if (!este_BST_inorder(root->left, prev)) {
+        return 0;
+    }
+    
+    if (*prev != -1 && root->data <= *prev) {
+        return 0;
+    }
+    
+    *prev = root->data;
+    
+    return este_BST_inorder(root->right, prev);
+}
+```
 
 ## 🔗 Legături
 
-- Concepte anterioare: Preorder (Day 78)
-- Concepte următoare: Postorder (Day 80)
+- Concepte anterioare: Binary Tree - Parcurgere Preorder (Day 78)
+- Concepte următoare: Binary Tree - Parcurgere Postorder (Day 80)
 
 ## 💻 Probleme LeetCode
 
 - [Binary Tree Inorder Traversal](https://leetcode.com/problems/binary-tree-inorder-traversal/)
 - [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/)
-- [Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/)
-
-

@@ -2,54 +2,198 @@
 
 ## 📚 Teorie
 
-### Problema Sumă Subarray
+### Problema Sumă Subarray cu Prefix Sum
 
-Găsește suma unui subarray într-un timp O(1) folosind prefix sum.
+Folosind prefix sum, putem calcula rapid suma oricărui subarray și rezolva probleme complexe eficient.
 
-### Algoritm
+### Analogie din Viața Reală
+
+Imaginează-ți că ai un **extras de cont bancar** cu solduri cumulate:
+- Fiecare linie arată soldul cumulat până la acea dată
+- Pentru a ști cât ai cheltuit între două date, scazi soldul de la prima dată din soldul de la a doua dată
+- Nu trebuie să aduni toate tranzacțiile - doar faci o scădere
+- Rezultatul: calcul instant al cheltuielilor pentru orice perioadă
+
+### Algoritm Complet
 
 ```c
-int subarraySum(int prefix[], int i, int j) {
-    if (i == 0) {
-        return prefix[j];
+int suma_subarray_optimizat(int arr[], int n, int stanga, int dreapta) {
+    // Construiește prefix sum
+    int prefix[n];
+    prefix[0] = arr[0];
+    
+    for (int i = 1; i < n; i++) {
+        prefix[i] = prefix[i - 1] + arr[i];
     }
-    return prefix[j] - prefix[i-1];
+    
+    // Calculează suma subarray [stanga..dreapta]
+    if (stanga == 0) {
+        return prefix[dreapta];
+    }
+    return prefix[dreapta] - prefix[stanga - 1];
 }
 ```
 
-### De Ce Funcționează?
+### Exemplu Pas cu Pas
 
-- `prefix[j]` = suma de la 0 la j
-- `prefix[i-1]` = suma de la 0 la i-1
-- Diferența = suma de la i la j
+```
+Array: [2, 8, 3, 9, 6, 5, 4]
 
-### Exemple
+Prefix Sum: [2, 10, 13, 22, 28, 33, 37]
 
-Array: `[1, 2, 3, 4, 5]`
-Prefix: `[1, 3, 6, 10, 15]`
+Suma subarray [1..4] (elementele 8, 3, 9, 6):
+= prefix[4] - prefix[0]
+= 28 - 2
+= 26 ✅
 
-- Sumă [0,2]: prefix[2] = 6
-- Sumă [1,3]: prefix[3] - prefix[0] = 10 - 1 = 9
-- Sumă [2,4]: prefix[4] - prefix[1] = 15 - 3 = 12
+Verificare: 8 + 3 + 9 + 6 = 26 ✅
+```
 
 ### Complexitate
 
-- **Query**: O(1)
-- **Preprocessing**: O(n)
+- **Preprocesare**: O(n) - o singură dată
+- **Query**: O(1) - pentru fiecare query
+- **Total pentru m query-uri**: O(n + m) în loc de O(n × m)
+
+### Exemple din Viața Reală
+
+1. **Analiză vânzări**: Calculează vânzările pentru orice perioadă
+2. **Statistici trafic**: Analizează traficul pentru orice interval de timp
+3. **Calcul profit**: Calculează profitul pentru orice perioadă
+4. **Analiză performanță**: Evaluează performanța pentru orice interval
+
+### Variante
+
+#### Găsește Subarray cu Sumă Țintă
+
+```c
+int gaseste_subarray_suma(int arr[], int n, int target) {
+    int prefix[n];
+    prefix[0] = arr[0];
+    
+    for (int i = 1; i < n; i++) {
+        prefix[i] = prefix[i - 1] + arr[i];
+    }
+    
+    // Folosește hash map pentru O(n) soluție
+    int hash[10000] = {0};  // Ajustează dimensiunea
+    
+    for (int i = 0; i < n; i++) {
+        int suma_curenta = prefix[i];
+        
+        // Dacă suma curentă este ținta
+        if (suma_curenta == target) {
+            return 1;  // Subarray [0..i]
+        }
+        
+        // Dacă (suma_curenta - target) există în hash
+        int diferenta = suma_curenta - target;
+        if (diferenta >= 0 && hash[diferenta] > 0) {
+            return 1;  // Subarray găsit
+        }
+        
+        hash[suma_curenta]++;
+    }
+    
+    return 0;  // Nu s-a găsit
+}
+```
+
+#### Găsește Numărul de Subarray-uri cu Sumă Țintă
+
+```c
+int numara_subarray_suma(int arr[], int n, int target) {
+    int prefix[n];
+    prefix[0] = arr[0];
+    
+    for (int i = 1; i < n; i++) {
+        prefix[i] = prefix[i - 1] + arr[i];
+    }
+    
+    int count = 0;
+    int hash[10000] = {0};
+    hash[0] = 1;  // Suma 0 apare o dată (subarray gol)
+    
+    for (int i = 0; i < n; i++) {
+        int diferenta = prefix[i] - target;
+        
+        if (diferenta >= 0) {
+            count += hash[diferenta];
+        }
+        
+        hash[prefix[i]]++;
+    }
+    
+    return count;
+}
+```
+
+#### Găsește Subarray-ul cu Sumă Maximă
+
+```c
+int suma_maxima_subarray(int arr[], int n) {
+    int prefix[n];
+    prefix[0] = arr[0];
+    
+    int min_prefix = 0;  // Minimum prefix sum până acum
+    int suma_maxima = arr[0];
+    
+    for (int i = 1; i < n; i++) {
+        prefix[i] = prefix[i - 1] + arr[i];
+        
+        // Suma maximă = prefix[i] - min_prefix
+        int suma_curenta = prefix[i] - min_prefix;
+        if (suma_curenta > suma_maxima) {
+            suma_maxima = suma_curenta;
+        }
+        
+        // Actualizează min_prefix
+        if (prefix[i] < min_prefix) {
+            min_prefix = prefix[i];
+        }
+    }
+    
+    return suma_maxima;
+}
+```
 
 ## 🎯 Concepte Cheie
 
-1. **Query rapidă**: O(1) pentru orice subarray
-2. **Formula**: prefix[j] - prefix[i-1]
-3. **Caz special**: i == 0
+1. **Preprocesare O(n)**: Construiește prefix sum o singură dată
+2. **Query O(1)**: Calculează suma rapid folosind scădere
+3. **Hash map**: Combină cu hash map pentru probleme complexe
+4. **Optimizare**: De la O(n²) la O(n) pentru multe query-uri
 
 ## 📝 Exemple Practice
 
-Rezolvă probleme care necesită multiple query-uri de sumă subarray.
+```c
+// Găsește toate subarray-urile cu sumă țintă
+void toate_subarray_suma(int arr[], int n, int target) {
+    int prefix[n];
+    prefix[0] = arr[0];
+    
+    for (int i = 1; i < n; i++) {
+        prefix[i] = prefix[i - 1] + arr[i];
+    }
+    
+    for (int i = 0; i < n; i++) {
+        for (int j = i; j < n; j++) {
+            int suma = (i == 0) ? prefix[j] : prefix[j] - prefix[i - 1];
+            if (suma == target) {
+                printf("Subarray [%d..%d]\n", i, j);
+            }
+        }
+    }
+}
+```
 
 ## 🔗 Legături
 
-- Concepte anterioare: Prefix Sum Concept (Day 21)
-- Concepte următoare: Kadane Algorithm (Day 23)
+- Concepte anterioare: Prefix Sum - Concept și Aplicații (Day 21)
+- Concepte următoare: Kadane Algorithm - Sumă Maximă (Day 23)
 
+## 💻 Probleme LeetCode
 
+- [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/)
+- [Maximum Size Subarray Sum Equals k](https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/)
+- [Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/)

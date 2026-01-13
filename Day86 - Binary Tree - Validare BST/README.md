@@ -2,69 +2,114 @@
 
 ## 📚 Teorie
 
-### Ce este un BST?
+### Validare Binary Search Tree
 
-**BST** (Binary Search Tree) = Binary Tree unde:
-- Left subtree < root
-- Right subtree > root
-- Ambele subtree-uri sunt BST
+Verifică dacă un binary tree este un BST valid (toate nodurile din stânga < root < toate nodurile din dreapta).
 
-### Validare BST
+### Analogie din Viața Reală
+
+Imaginează-ți că **verifici dacă o bibliotecă este bine organizată**:
+- Cărțile din stânga sunt mai mici (alfabetic)
+- Cartea din mijloc este la locul corect
+- Cărțile din dreapta sunt mai mari
+- Rezultatul: bibliotecă bine organizată sau nu
+
+### Algoritm cu Range
 
 ```c
-int isValidBST(struct TreeNode* root, int min, int max) {
-    if (root == NULL) return 1;
-    
-    if (root->data <= min || root->data >= max) {
-        return 0;
+int este_BST_range(struct TreeNode* root, long min, long max) {
+    if (root == NULL) {
+        return 1;  // NULL este BST valid
     }
     
-    return isValidBST(root->left, min, root->data) &&
-           isValidBST(root->right, root->data, max);
+    // Verifică dacă valoarea este în range
+    if (root->data <= min || root->data >= max) {
+        return 0;  // Încalcă proprietatea BST
+    }
+    
+    // Verifică recursiv subarborii
+    return este_BST_range(root->left, min, root->data) &&
+           este_BST_range(root->right, root->data, max);
+}
+
+int validare_BST(struct TreeNode* root) {
+    return este_BST_range(root, LONG_MIN, LONG_MAX);
 }
 ```
 
-### Validare cu Inorder
+### Algoritm cu Inorder
 
 ```c
-int prev = INT_MIN;
+int validare_BST_inorder(struct TreeNode* root, int* prev) {
+    if (root == NULL) {
+        return 1;
+    }
+    
+    // Verifică subarborele stâng
+    if (!validare_BST_inorder(root->left, prev)) {
+        return 0;
+    }
+    
+    // Verifică dacă elementul curent este mai mare decât anteriorul
+    if (*prev != INT_MIN && root->data <= *prev) {
+        return 0;  // Nu este sortat
+    }
+    
+    *prev = root->data;
+    
+    // Verifică subarborele drept
+    return validare_BST_inorder(root->right, prev);
+}
 
-int isValidBSTInorder(struct TreeNode* root) {
-    if (root == NULL) return 1;
-    
-    if (!isValidBSTInorder(root->left)) return 0;
-    
-    if (root->data <= prev) return 0;
-    prev = root->data;
-    
-    return isValidBSTInorder(root->right);
+int validare_BST_inorder_wrapper(struct TreeNode* root) {
+    int prev = INT_MIN;
+    return validare_BST_inorder(root, &prev);
 }
 ```
 
 ### Complexitate
 
-- **Timp**: O(n)
-- **Spațiu**: O(h)
+- **Timp**: O(n) - parcurge toate nodurile
+- **Spațiu**: O(h) - stivă de recursivitate
+
+### Exemple din Viața Reală
+
+1. **Validare sortare**: Verifică dacă structura este sortată
+2. **Validare BST**: Verifică proprietățile BST
+3. **Debugging**: Găsește erori în structură
 
 ## 🎯 Concepte Cheie
 
-1. **Proprietate BST**: left < root < right
-2. **Limite**: Min și max pentru fiecare nod
-3. **Inorder**: Produce elemente sortate
+1. **Range checking**: Verifică dacă valoarea este în range valid
+2. **Inorder sortat**: BST are inorder sortat
+3. **Recursivitate**: Verifică subarborii
+4. **O(n) timp**: Parcurge toate nodurile
 
 ## 📝 Exemple Practice
 
-Validează dacă un tree este BST.
+```c
+// Găsește toate nodurile care încalcă proprietatea BST
+void noduri_invalide_BST(struct TreeNode* root, long min, long max, 
+                         int rezultat[], int* count) {
+    if (root == NULL) {
+        return;
+    }
+    
+    if (root->data <= min || root->data >= max) {
+        rezultat[(*count)++] = root->data;
+    }
+    
+    noduri_invalide_BST(root->left, min, root->data, rezultat, count);
+    noduri_invalide_BST(root->right, root->data, max, rezultat, count);
+}
+```
 
 ## 🔗 Legături
 
-- Concepte anterioare: Probleme de Bază (Day 85)
-- Concepte următoare: Symmetric Tree (Day 87)
+- Concepte anterioare: Binary Tree - Probleme de Bază (Day 85)
+- Concepte următoare: Binary Tree - Symmetric Tree (Day 87)
 
 ## 💻 Probleme LeetCode
 
 - [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/)
 - [Recover Binary Search Tree](https://leetcode.com/problems/recover-binary-search-tree/)
-- [Convert Sorted Array to Binary Search Tree](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/)
-
-
